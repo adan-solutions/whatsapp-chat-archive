@@ -1,0 +1,14 @@
+node_modules/
+.pnpm-store/
+dist/
+.idea/
+
+# File ZIP ekspor WhatsApp berisi data pribadi; jangan commit ke Git.
+*.zip
+
+# Salinan APK disimpan lokal dan bisa diunggah terpisah sebagai GitHub Release.
+releases/**/*.apk
+
+# Cache dan modul Android yang disalin saat menyiapkan build lokal.
+android/.gradle-home/
+android/capacitor-android/

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="112" fill="#087b67"/>
+  <path d="M112 127c0-22 18-40 40-40h208c22 0 40 18 40 40v205c0 22-18 40-40 40H245l-85 62v-62h-8c-22 0-40-18-40-40z" fill="#fff"/>
+  <text x="256" y="270" text-anchor="middle" dominant-baseline="middle" fill="#087b67" font-family="Arial,sans-serif" font-size="104" font-weight="700">WA</text>
+</svg>
