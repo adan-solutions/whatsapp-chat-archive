@@ -5,13 +5,12 @@ const root = path.resolve(__dirname, '..');
 const packageJson = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'));
 const version = packageJson.version;
 const possibleApks = [
-  path.join(root, 'android', 'app', 'build', 'intermediates', 'apk', 'debug', 'app-debug.apk'),
   path.join(root, 'android', 'app', 'build', 'outputs', 'apk', 'debug', 'app-debug.apk'),
 ];
 const source = possibleApks.find((apk) => fs.existsSync(apk));
 
 if (!source) {
-  throw new Error('APK debug belum ditemukan. Build dulu dari Android Studio dengan tombol Run atau Build.');
+  throw new Error('APK belum ditemukan. Jalankan npm.cmd run android:build terlebih dahulu.');
 }
 
 const releaseDirectory = path.join(root, 'releases', `v${version}`);

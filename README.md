@@ -2,7 +2,8 @@
 
 Aplikasi lokal untuk membaca arsip percakapan WhatsApp hasil ekspor dalam file ZIP. Arsip dan medianya diproses di perangkat; aplikasi tidak mengunggah isi chat ke server.
 
-**Versi aplikasi:** 1.1.0  
+**Versi aplikasi:** 1.2.0
+
 **Platform:** Android dan browser desktop  
 **Lisensi proyek:** MIT — lihat [LICENSE](LICENSE).
 
@@ -10,11 +11,19 @@ Aplikasi lokal untuk membaca arsip percakapan WhatsApp hasil ekspor dalam file Z
 
 - Membuka file `.zip` hasil ekspor WhatsApp yang berisi file percakapan `.txt` dan lampiran.
 - Menampilkan pesan dalam gelembung chat beserta nama pengirim dan waktu yang tersedia di ekspor.
-- Mencari kata pada isi pesan dan nama pengirim. Hasil disorot, penghitung menunjukkan posisi saat ini, dan tombol ↑/↓ berpindah ke hasil sebelumnya/berikutnya dengan putaran dari akhir ke awal. Pencarian berlangsung lokal di perangkat.
+- Menyalin teks dari gelembung chat dengan tombol **Salin**.
+- Mencari kata pada isi pesan dan nama pengirim dengan pilihan **teks yang mengandung** atau **kata/frasa utuh**. Hasil aktif disorot; daftar chat yang cocok bisa dibuka atau ditutup, berisi sampai 25 pesan per halaman, dan setiap baris bisa dipilih untuk membuka pesan. Penghitung menunjukkan posisi, tombol ↑/↓ menelusuri hasil dengan putaran dari akhir ke awal, dan teks pencarian dinormalisasi saat arsip dibaca agar pencarian tetap ringan. Pencarian berlangsung lokal di perangkat.
 - Memilih tanggal mulai membaca; aplikasi menunjukkan rentang tanggal yang ditemukan.
 - Mengubah tema terang atau gelap. Pilihan tema disimpan di perangkat.
-- Memperbesar foto, memutar video dan audio yang didukung, serta membuka atau mengunduh dokumen melalui aplikasi yang tersedia di perangkat.
+- Memperbesar, memperkecil, dan menggeser tampilan foto serta video. Klik ganda di web atau ketuk ganda di layar sentuh untuk zoom; media yang diperbesar bisa digeser untuk melihat bagian lain, dan pinch dua jari juga didukung. Video tetap dapat diputar atau dijeda saat tampilan pembesar terbuka. Audio yang didukung bisa diputar, serta dokumen dapat dibuka atau diunduh melalui aplikasi yang tersedia di perangkat.
+- Menelusuri foto dan video secara terpisah dari tampilan pembesar, memakai tombol, panah keyboard di web, atau gestur geser di layar sentuh. Waktu pesan ditampilkan di atas media; video dan voice note yang sedang diputar dijeda saat berpindah.
+- Menampilkan nama file asli setiap lampiran di bawah media atau tautan, agar file mudah ditemukan di dalam ZIP.
+- Menampilkan pratinjau thumbnail video pada tab Video di menu Media, tautan & dok.
+- Menampilkan kontak VCF sebagai kartu nama dan nomor telepon yang bisa disalin, serta menyalin nama dokumen dari kartu lampiran.
+- Mengenali format beberapa lampiran yang tidak memiliki ekstensi dari tanda isi file, termasuk PDF, gambar umum, video/audio umum, arsip ZIP, dan dokumen Office/OpenDocument; nama di layar menunjukkan jenis yang terdeteksi dan file unduhan diberi ekstensi yang sesuai.
+- Menyediakan menu **Media, tautan & dok** dengan pemisahan Foto, Video, Dok, dan Tautan; tiap item menunjukkan pengirim/waktu dan bisa menuju pesan asal.
 - Memberi tanda untuk teks ekspor yang menunjukkan pesan diedit, diteruskan, dihapus, media yang tidak disertakan, pesan sekali lihat, pesan sementara, dan video note yang tidak ikut diekspor.
+- Menampilkan kartu panggilan suara atau video beserta durasi jika informasi itu tercantum di teks ekspor.
 - Bisa dipasang sebagai aplikasi Android. Setelah aset aplikasi terpasang, laptop tidak perlu tetap menyala.
 
 ## Privasi dan batasan
@@ -24,6 +33,8 @@ File ZIP dibaca oleh aplikasi di browser/WebView lokal. File ZIP, teks percakapa
 Versi ini terutama mengikuti format ekspor Android berbahasa Indonesia dengan pola tanggal hari/bulan/tahun. Format ekspor iPhone atau bahasa lain mungkin belum terbaca benar. Media hanya dapat ditampilkan jika filenya ada di dalam ZIP dan formatnya didukung perangkat.
 
 WhatsApp tidak menyertakan semua metadata dalam file ekspor. Tanda diedit, diteruskan, dihapus, sekali lihat, atau pesan sementara hanya ditampilkan bila teks penandanya ikut diekspor. Isi lama pesan yang diedit, media sekali lihat yang tidak diekspor, status centang, reaksi, dan informasi balasan yang tidak tersedia di ekspor tidak dapat dipulihkan.
+
+Catatan panggilan hanya dapat ditampilkan jika ekspor menyertakan baris seperti `Voice call, 5 min` atau `Panggilan video, 1 jam`. Durasi yang tidak tercantum di arsip tidak dapat diketahui aplikasi.
 
 ## Memasang di Android
 
@@ -39,10 +50,10 @@ AVD/emulator tidak diperlukan jika memakai HP fisik.
 
 ### Memasang file APK yang sudah dibuat
 
-APK debug versi 1.1.0 disimpan lokal di:
+APK debug versi 1.2.0 disimpan lokal di:
 
 ```text
-releases/v1.1.0/WhatsApp-Archive-v1.1.0.apk
+releases/v1.2.0/WhatsApp-Archive-v1.2.0.apk
 ```
 
 Salin file itu ke HP melalui kabel USB, lalu buka dari aplikasi Files dan ikuti petunjuk Android. Android mungkin meminta izin memasang aplikasi dari sumber tersebut. APK ini adalah build debug untuk penggunaan pribadi; untuk distribusi umum atau Google Play perlu build release dan penandatanganan khusus.
@@ -67,7 +78,7 @@ npm.cmd ci
 npm.cmd run dev
 ```
 
-Buka alamat lokal yang ditampilkan Vite di browser, lalu pilih file ZIP. `npm.cmd` dipakai pada PowerShell Windows bila kebijakan sistem memblokir skrip `npm.ps1`.
+Buka alamat lokal yang ditampilkan Vite di browser, lalu pilih file ZIP. Di PowerShell Windows, gunakan `npm.cmd` jika kebijakan sistem memblokir skrip `npm.ps1`.
 
 ### Membuat dan memasang versi Android
 
@@ -79,7 +90,14 @@ Buka alamat lokal yang ditampilkan Vite di browser, lalu pilih file ZIP. `npm.cm
 
    Perintah ini membuat build web, menyalin asetnya ke proyek Android, lalu menyiapkan modul Capacitor lokal.
 
-2. Buka folder `android` di Android Studio, pilih HP, dan tekan **Run ▶**. Build pertama dapat mengunduh komponen Gradle/Android yang diperlukan.
+2. Buat APK debug yang dapat dipasang manual dengan Gradle:
+
+   ```powershell
+   npm.cmd run android:build
+   ```
+
+   Perintah ini menggunakan tugas `assembleDebug`; APK hasil Android Studio **Run** dapat bertanda khusus untuk instalasi lewat ADB dan ditolak pemasang biasa.
+
 3. Setelah build berhasil, simpan APK dengan:
 
    ```powershell
@@ -88,7 +106,7 @@ Buka alamat lokal yang ditampilkan Vite di browser, lalu pilih file ZIP. `npm.cm
 
    File akan disalin ke folder `releases/v<versi>/` sesuai versi di `package.json`.
 
-Jika kode web berubah, jalankan lagi `npm.cmd run android:prepare` sebelum menekan **Run** di Android Studio.
+Jika kode web berubah, jalankan lagi `npm.cmd run android:prepare` sebelum membuat APK baru.
 
 ## Perintah proyek
 
@@ -97,6 +115,7 @@ Jika kode web berubah, jalankan lagi `npm.cmd run android:prepare` sebelum menek
 | `npm.cmd run dev` | Menjalankan pratinjau web lokal |
 | `npm.cmd run build` | Membuat aset web produksi di `dist/` |
 | `npm.cmd run android:prepare` | Memperbarui aset dan konfigurasi Android |
+| `npm.cmd run android:build` | Membuat APK debug yang bisa dipasang manual |
 | `npm.cmd run android:save-apk` | Menyalin APK debug hasil build ke folder rilis lokal |
 
 ## Isi folder utama
@@ -116,6 +135,7 @@ Jika kode web berubah, jalankan lagi `npm.cmd run android:prepare` sebelum menek
 - [Capacitor Core](https://github.com/ionic-team/capacitor/blob/main/LICENSE) — MIT.
 - [Capacitor Android](https://github.com/ionic-team/capacitor/blob/main/LICENSE) — MIT.
 - [Capacitor CLI](https://github.com/ionic-team/capacitor/blob/main/LICENSE) — MIT.
+
 
 `npm audit` pada toolchain saat penyiapan melaporkan advisory high dari dependency transitif `plist` yang dibawa Capacitor CLI. Advisory tersebut menyangkut parser binary plist pada alat pengembangan, bukan parser ZIP/chat yang dikemas dalam aplikasi. Periksa ulang audit sebelum rilis publik dan perbarui CLI saat upstream menyediakan perbaikan kompatibel.
 
